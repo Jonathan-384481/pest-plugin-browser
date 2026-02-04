@@ -6,6 +6,7 @@ namespace Pest\Browser\Playwright;
 
 use Pest\Browser\Enums\BrowserType;
 use Pest\Browser\Enums\ColorScheme;
+use Pest\Browser\Enums\TracingOption;
 
 /**
  * @internal
@@ -35,6 +36,11 @@ final class Playwright
     private static bool $shouldDiffOnScreenshotAssertions = false;
 
     /**
+     * The tracing option.
+     */
+    private static TracingOption $tracingOption = TracingOption::OFF;
+
+    /**
      * The default browser type.
      */
     private static BrowserType $defaultBrowserType = BrowserType::CHROME;
@@ -53,6 +59,11 @@ final class Playwright
      * The default userAgent.
      */
     private static ?string $userAgent = null;
+
+    /**
+     * The default host.
+     */
+    private static ?string $host = null;
 
     /**
      * Get a browser factory for the given browser type.
@@ -135,6 +146,22 @@ final class Playwright
     }
 
     /**
+     * Set the default host.
+     */
+    public static function setHost(?string $host): void
+    {
+        self::$host = $host;
+    }
+
+    /**
+     * Get the default host.
+     */
+    public static function host(): ?string
+    {
+        return self::$host;
+    }
+
+    /**
      * Get the default color scheme.
      */
     public static function defaultColorScheme(): ColorScheme
@@ -174,6 +201,22 @@ final class Playwright
         foreach (self::$browserTypes as $browserType) {
             $browserType->reset();
         }
+    }
+
+    /**
+     * Sets the default browser type.
+     */
+    public static function setTracingOption(TracingOption $tracingOption): void
+    {
+        self::$tracingOption = $tracingOption;
+    }
+
+    /**
+     * Get the default browser type.
+     */
+    public static function tracingOption(): TracingOption
+    {
+        return self::$tracingOption;
     }
 
     /**
